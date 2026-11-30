@@ -8,7 +8,7 @@ The site is static pages plus a few Vercel functions in `api/`.
 
 - `/`: the home page. It has seventeen numbered sections and a rail down the left edge (hover it for the contents). In order:
   - **The 3D hero.** A pay envelope opens and gold bars, silver bars and dollar and euro notes orbit it. They follow the pointer, and scrolling pushes the camera into the envelope.
-  - **The live strip.** Payroll status, a countdown to the next payday, the vault's SOL and how many picks are saved.
+  - **The live strip.** Payroll status, a countdown to the next payday, the vault's SOL and how many picks are saved. It stays hidden until `PAY_CA` is set, and so does the status chip above the headline.
   - **Inside one payday.** A sticky stage with six animated scenes: collect, snapshot, split, swap, send, record.
   - **The menu.** Vault cards that turn over to show what backs each token, its issuer and its mint. The fronts show live prices.
   - **Where your pay sleeps.**
@@ -26,7 +26,7 @@ The site is static pages plus a few Vercel functions in `api/`.
   - **What's live and what's next.**
   - **Glossary.**
   - **Questions.**
-  - **The closing envelope.**
+  - **The closing envelope.** No footer.
 - `/app`: connect a wallet (any Wallet Standard wallet), pick an asset, then sign one message. It's not a transaction. The page also shows:
   - your paystub: PAY held, your pick, what's waiting, your last payday and your payouts;
   - a lookup for any wallet.

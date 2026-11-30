@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>pay</title>
+<title>PAY</title>
 <meta name="description" content="Hold PAY. Every hour the fees are split by bag size and paid in physical assets: gold, real USDC, silver or euros. You pick. Nothing to claim.">
 <meta name="theme-color" content="#0c111a">
-<meta property="og:title" content="pay: get paid in gold and real USDC">
+<meta property="og:title" content="PAY: get paid in gold and real USDC">
 <meta property="og:description" content="Every hour, in the physical asset you pick. Nothing to claim.">
 <meta property="og:image" content="/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/icon-64.png?v=3">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/pay.css?v=2">
 <link rel="stylesheet" href="/assets/css/home2.css?v=2">
 <script src="/assets/js/lenis.min.js?v=1" defer></script>
-<script type="module" src="/assets/js/home.js?v=2"></script>
+<script type="module" src="/assets/js/home.js?v=3"></script>
 </head>
 <body>
 <div class="ground" aria-hidden="true"></div>
@@ -43,7 +44,7 @@
     <canvas id="h3d" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hcopy">
-        <span class="kick off rv" id="status"><i></i><span>payroll starts at launch</span></span>
+        <span class="kick off rv hide" id="status"><i></i><span></span></span>
         <h1 class="rv d1">Get paid in<br><span class="slot" id="slot"><span class="on">gold.</span><span>real dollars.</span><span>silver.</span><span>euros.</span></span></h1>
         <p class="lede rv d2">Hold PAY. Every hour, the fees are split by bag size and paid out in physical assets: gold in a vault, dollars in a bank. You pick what you're paid in. There's nothing to claim.</p>
         <div class="cta rv d3">
@@ -57,9 +58,9 @@
   </section>
 </div>
 
-<section class="livebar" id="live">
+<section class="livebar hide" id="live">
   <div class="wrap">
-    <div class="lb1"><span class="lt">payroll</span><b id="lvState">starts at launch</b><span class="ls" id="lvStateS">the bot runs once the coin is live</span></div>
+    <div class="lb1"><span class="lt">payroll</span><b id="lvState">live</b><span class="ls" id="lvStateS">paying every hour</span></div>
     <div class="lb1"><span class="lt">next payday</span><b class="mono" id="lvNext">--:--</b><span class="ls">on the hour, every hour</span></div>
     <div class="lb1"><span class="lt">the vault</span><b class="mono" id="lvVault">—</b><span class="ls" id="lvVaultS">its SOL, read from the chain</span></div>
     <div class="lb1"><span class="lt">picks saved</span><b class="mono" id="lvPicks">—</b><span class="ls" id="lvPicksS">wallets that chose their pay</span></div>
@@ -367,7 +368,6 @@
     <svg class="env rv" id="endEnv" viewBox="0 0 160 160" aria-hidden="true"></svg>
     <h2 class="rv d1">Get paid in<br><span class="lb">real things.</span></h2>
     <div class="cta rv d2"><a class="btn btn-p" href="/app">Pick your pay</a><a class="btn btn-g" href="/docs">Read the docs</a></div>
-    <div class="foot"><span>pay · every hour, on Solana</span><nav><a href="#story">How it works</a><a href="#menu">Menu</a><a href="#calc">Calculator</a><a href="#ledger">Ledger</a><a href="/app">App</a><a href="/docs">Docs</a></nav></div>
   </div>
 </section>
 </main>

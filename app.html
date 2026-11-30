@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>pay · app</title>
+<title>PAY · app</title>
 <meta name="description" content="Hold PAY. Every hour the fees are split by bag size and paid in physical assets: gold, real USDC, silver or euros. You pick. Nothing to claim.">
 <meta name="theme-color" content="#0c111a">
-<meta property="og:title" content="pay: get paid in gold and real USDC">
+<meta property="og:title" content="PAY: get paid in gold and real USDC">
 <meta property="og:description" content="Every hour, in the physical asset you pick. Nothing to claim.">
 <meta property="og:image" content="/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/icon-64.png?v=3">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/pay.css?v=2">
 <script src="/assets/js/lenis.min.js?v=1" defer></script>
-<script type="module" src="/assets/js/app.js?v=1"></script>
+<script type="module" src="/assets/js/app.js?v=3"></script>
 </head>
 <body>
 <div class="ground" aria-hidden="true"></div>
@@ -37,7 +38,7 @@
 
 <main class="app">
   <div class="wrap">
-    <span class="kick off" id="status"><i></i><span>payroll starts at launch</span></span>
+    <span class="kick off hide" id="status"><i></i><span></span></span>
     <h1>Pick your pay.</h1>
     <p class="lede">Connect the wallet that holds PAY, choose what it's paid in and sign one message. It's not a transaction and costs nothing.</p>
     <div class="appgrid">
