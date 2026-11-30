@@ -1,0 +1,11 @@
+{
+  "name": "pay-site",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@solana/web3.js": "1.98.4",
+    "@solana/spl-token": "0.4.13",
+    "tweetnacl": "1.0.3",
+    "bs58": "5.0.0"
+  }
+}

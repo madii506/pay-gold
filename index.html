@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pay</title>
+<meta name="description" content="Hold PAY. Every hour the fees are split by bag size and paid in physical assets: gold, real USDC, silver or euros. You pick. Nothing to claim.">
+<meta name="theme-color" content="#0c111a">
+<meta property="og:title" content="pay: get paid in gold and real USDC">
+<meta property="og:description" content="Every hour, in the physical asset you pick. Nothing to claim.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pay.css?v=2">
+<link rel="stylesheet" href="/assets/css/home2.css?v=2">
+<script src="/assets/js/lenis.min.js?v=1" defer></script>
+<script type="module" src="/assets/js/home.js?v=2"></script>
+</head>
+<body>
+<div class="ground" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="/"><img src="/assets/img/mark-400.png" alt="">pay</a>
+  <nav class="nav" aria-label="sections">
+    <a href="#story">How it works</a><a href="#menu">The menu</a><a href="#pick">Payslip</a><a href="#calc">Calculator</a><a href="#clock">Payday</a><a href="#ledger">Ledger</a><a href="/docs">Docs</a>
+  </nav>
+  <div class="tr">
+    <a class="btn btn-g btn-s hide" id="xlink" href="#" target="_blank" rel="noopener">X</a>
+    <a class="btn btn-p btn-s" href="/app">Pick your pay</a>
+    <button class="menu-b" id="menuB" aria-label="menu"><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><a href="#story">How it works</a><a href="#menu">The menu</a><a href="#pick">Payslip</a><a href="#calc">Calculator</a><a href="#clock">Payday</a><a href="#ledger">Ledger</a><a href="/docs">Docs</a><a href="/app">Pick your pay</a></div>
+<nav class="rail" id="rail" aria-label="sections"></nav>
+
+<main>
+<div class="hpin" id="hpin">
+  <section class="hero" id="hero">
+    <canvas id="h3d" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hcopy">
+        <span class="kick off rv" id="status"><i></i><span>payroll starts at launch</span></span>
+        <h1 class="rv d1">Get paid in<br><span class="slot" id="slot"><span class="on">gold.</span><span>real dollars.</span><span>silver.</span><span>euros.</span></span></h1>
+        <p class="lede rv d2">Hold PAY. Every hour, the fees are split by bag size and paid out in physical assets: gold in a vault, dollars in a bank. You pick what you're paid in. There's nothing to claim.</p>
+        <div class="cta rv d3">
+          <a class="btn btn-p" href="/app">Pick your pay <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-g" href="#story">How it works</a>
+        </div>
+        <div class="trust rv d4"><div class="dots"><span data-icon="gold"></span><span data-icon="usd"></span><span data-icon="silver"></span><span data-icon="eur"></span></div><span>Gold from Tether, dollars and euros from Circle, silver through Ondo.</span></div>
+      </div>
+    </div>
+    <div class="hint" aria-hidden="true"><span>scroll</span><i></i></div>
+  </section>
+</div>
+
+<section class="livebar" id="live">
+  <div class="wrap">
+    <div class="lb1"><span class="lt">payroll</span><b id="lvState">starts at launch</b><span class="ls" id="lvStateS">the bot runs once the coin is live</span></div>
+    <div class="lb1"><span class="lt">next payday</span><b class="mono" id="lvNext">--:--</b><span class="ls">on the hour, every hour</span></div>
+    <div class="lb1"><span class="lt">the vault</span><b class="mono" id="lvVault">—</b><span class="ls" id="lvVaultS">its SOL, read from the chain</span></div>
+    <div class="lb1"><span class="lt">picks saved</span><b class="mono" id="lvPicks">—</b><span class="ls" id="lvPicksS">wallets that chose their pay</span></div>
+  </div>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>01</b>inside one payday</div><h2 class="rv">What happens <span class="lb">on the hour.</span></h2></div>
+      <p class="lede rv d1">Six moves, about a minute, no one pressing a button. Scroll through them.</p>
+    </div>
+    <div class="st">
+      <div class="stv"><div class="stage" id="stage">
+        <div class="sc on" data-s="0"><svg viewBox="0 0 400 300" class="s-collect"></svg></div>
+        <div class="sc" data-s="1"><svg viewBox="0 0 400 300" class="s-snap"></svg></div>
+        <div class="sc" data-s="2"><svg viewBox="0 0 400 300" class="s-split"></svg></div>
+        <div class="sc" data-s="3"><svg viewBox="0 0 400 300" class="s-swap"></svg></div>
+        <div class="sc" data-s="4"><svg viewBox="0 0 400 300" class="s-send"></svg></div>
+        <div class="sc" data-s="5"><svg viewBox="0 0 400 300" class="s-rec"></svg></div>
+        <div class="stc"><span id="stN">01</span>/06 <em id="stT">collect</em></div>
+      </div></div>
+      <div class="sts">
+        <div class="stp on" data-s="0"><span class="mono">01 · collect</span><h3>The fees come in.</h3><p>Every trade of PAY pays the coin's creator a small fee. On the hour, the payroll bot claims them into its wallet: the vault.</p></div>
+        <div class="stp" data-s="1"><span class="mono">02 · snapshot</span><h3>Every bag is counted.</h3><p>The bot reads every PAY balance from the chain. Pools, the bonding curve and the vault itself are left out. You need at least 100,000 PAY to count.</p></div>
+        <div class="stp" data-s="2"><span class="mono">03 · split</span><h3>The fees are cut by bag size.</h3><p>Your share is your bag divided by all eligible bags, times the hour's new fees, plus anything owed to you from earlier hours.</p></div>
+        <div class="stp" data-s="3"><span class="mono">04 · swap</span><h3>Your share becomes your pick.</h3><p>Shares are grouped by pick. Each group's SOL is swapped once through Jupiter into gold, USDC, silver or euros.</p></div>
+        <div class="stp" data-s="4"><span class="mono">05 · send</span><h3>It lands in your wallet.</h3><p>What each swap returned is divided by share and sent to every wallet in the group. There's no claim step, and nothing to connect.</p></div>
+        <div class="stp" data-s="5"><span class="mono">06 · record</span><h3>It goes in the ledger.</h3><p>The round is written down with every transaction behind it, and each payout lands on its wallet's paystub.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>02</b>the menu</div><h2 class="rv">Four things you can be paid in. <span class="lb">All of them physical.</span></h2></div>
+      <p class="lede rv d1">Tap a card to turn it over: what backs the token, who issues it and where to check it. Only real tokens with a route on Jupiter make the menu.</p>
+    </div>
+    <div class="tabs rv" id="tabs"><button class="on" data-f="all">All</button><button data-f="metal">Metals</button><button data-f="cash">Cash</button></div>
+    <div class="vc" id="grid"></div>
+    <p class="src rv" id="menuSrc">Prices are read live from Jupiter. A dash means there's no price right now.</p>
+  </div>
+</section>
+
+<section class="band" id="sleep">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>03</b>where your pay sleeps</div><h2 class="rv">Your pay is <span class="lb">somewhere real.</span></h2></div>
+      <p class="lede rv d1">Each token is a claim the issuer stands behind, held where the issuer says. This is what they say.</p>
+    </div>
+    <div class="vaults" id="vaults">
+      <div class="vlt rv"><div class="vi" data-icon="gold3"></div><span class="mono">Switzerland</span><h3>Gold bars in a vault</h3><p>Each XAUt0 is one troy ounce of gold on a London Good Delivery bar, which Tether says it stores in Switzerland.</p><i class="pin"></i></div>
+      <div class="vlt rv d1"><div class="vi" data-icon="usd"></div><span class="mono">United States</span><h3>Dollars and Treasuries</h3><p>Circle backs each USDC with cash and short-term US Treasuries, and publishes monthly reserve reports.</p><i class="pin"></i></div>
+      <div class="vlt rv d2"><div class="vi" data-icon="silver"></div><span class="mono">London</span><h3>Silver in a trust</h3><p>SLVon tracks a share of the iShares Silver Trust. The trust holds silver bars with its custodian's vaults.</p><i class="pin"></i></div>
+      <div class="vlt rv d3"><div class="vi" data-icon="eur"></div><span class="mono">Europe</span><h3>Euros at banks</h3><p>Circle backs each EURC with euro reserves held with banks, under Europe's stablecoin rules.</p><i class="pin"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pick">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>04</b>your payslip</div><h2 class="rv">Pick once. <span class="lb">Get a payslip every hour.</span></h2></div>
+      <p class="lede rv d1">Tap an asset to see the payslip it prints. Your real one comes with every payday, in real units.</p>
+    </div>
+    <div class="pick">
+      <div class="rv"><div class="chooser" id="chooser"></div><p class="slipnote">If you never pick, you're paid in USDC. Pick or change any time on the <a href="/app" class="lb">app</a>.</p></div>
+      <div class="slipbox rv d1"><div class="slip" id="slip"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calc">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>05</b>the calculator</div><h2 class="rv">Your numbers, <span class="lb">your pay.</span></h2></div>
+      <p class="lede rv d1">Put in your own guesses. It does the math the payroll does and prices the result live. Nothing here is a promise.</p>
+    </div>
+    <div class="calc">
+      <div class="cin rv">
+        <label><span>your PAY</span><input id="cBag" inputmode="decimal" placeholder="e.g. 5,000,000" autocomplete="off"></label>
+        <label><span>all eligible PAY</span><input id="cAll" inputmode="decimal" placeholder="e.g. 600,000,000" autocomplete="off"></label>
+        <label><span>fees in one hour (SOL)</span><input id="cFee" inputmode="decimal" placeholder="e.g. 2" autocomplete="off"></label>
+        <p class="src">Your share = your PAY ÷ all eligible PAY × the hour's fees.</p>
+      </div>
+      <div class="cout rv d1">
+        <div class="cshare"><span class="mono">your share this hour</span><b id="cSol">—</b><em id="cPct">enter your numbers</em></div>
+        <div class="crows" id="cRows"></div>
+        <div class="cday"><span class="mono">if every hour were like it, a day pays</span><b id="cDay">—</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="units">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>06</b>real units</div><h2 class="rv">Your pay, in <span class="lb">ounces and dollars.</span></h2></div>
+      <p class="lede rv d1">Payslips count in what you actually get. Type an amount of SOL to see what it buys right now.</p>
+    </div>
+    <div class="units">
+      <div class="rv">
+        <label class="amt"><input id="amt" inputmode="decimal" placeholder="1" autocomplete="off" aria-label="amount in SOL"><span class="cur">SOL</span></label>
+        <div class="quick" id="quick"><button data-v="0.01">0.01</button><button data-v="0.1">0.1</button><button data-v="1">1</button><button data-v="10">10</button></div>
+        <p class="src" id="convSrc">Live quotes from Jupiter's price feed.</p>
+      </div>
+      <div class="conv rv d1" id="conv"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="clock">
+  <div class="wrap clockw">
+    <div class="clock rv" id="clk">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(148,204,252,.12)" stroke-width="10"/><circle id="clkArc" cx="100" cy="100" r="88" fill="none" stroke="#94ccfc" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="553" stroke-dashoffset="553"/><g id="clkTicks"></g></svg>
+      <div class="face"><div><b id="clkT">--:--</b><span id="clkL">until the hour</span></div></div>
+    </div>
+    <div>
+      <div class="eb"><b>07</b>payday</div>
+      <h2 class="rv">Payday is <span class="lb">every hour.</span></h2>
+      <p class="lede rv d1" style="margin-top:18px">The payroll runs on the hour, around the clock. Today's hours are below; once paydays begin, each one fills in.</p>
+      <div class="hours rv d2" id="hours"></div>
+      <div class="hlab"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      <div class="facts">
+        <div class="rv"><b>On the hour</b><span>24 paydays a day, run by the payroll bot.</span></div>
+        <div class="rv d1"><b>By bag size</b><span>Your share of the hour's fees.</span></div>
+        <div class="rv d2"><b>Tiny shares wait</b><span>They roll into the next hour until they're worth sending.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="room">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>08</b>the payroll room</div><h2 class="rv">Where the bot <span class="lb">does its rounds.</span></h2></div>
+      <p class="lede rv d1">On the left, payouts going out by pick. On the right, the order the bot works in, every hour.</p>
+    </div>
+    <div class="roomg">
+      <div class="feed rv" aria-hidden="true"><div class="feed-in" id="feed"></div></div>
+      <div class="term rv d1"><div class="tbar"><i></i><i></i><i></i><span>payroll · every hour</span></div><pre id="tlog"></pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="picks">
+  <div class="wrap pk2">
+    <div>
+      <div class="eb"><b>09</b>what holders picked</div>
+      <h2 class="rv">Gold, dollars, <span class="lb">or both.</span></h2>
+      <p class="lede rv d1" style="margin-top:18px">Every saved pick, counted live from the payroll's own store. Holders who never pick are paid in USDC and aren't in this count.</p>
+      <div class="legend rv d2" id="pkLegend"></div>
+    </div>
+    <div class="donut rv d1"><svg viewBox="0 0 220 220" id="pkDonut" aria-hidden="true"></svg><div class="dc"><b id="pkTotal">—</b><span>picks saved</span></div></div>
+  </div>
+</section>
+
+<section class="band" id="ledger">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>10</b>the ledger</div><h2 class="rv">Every payday, <span class="lb">in public.</span></h2></div>
+      <p class="lede rv d1">When the payroll runs, the round lands here: what came in, what each asset got, and the transactions behind it.</p>
+    </div>
+    <div class="ledger rv" id="ledgerBox"></div>
+  </div>
+</section>
+
+<section class="band" id="card">
+  <div class="wrap cardg">
+    <div>
+      <div class="eb"><b>11</b>say it with a card</div>
+      <h2 class="rv">Tell the timeline <span class="lb">how you get paid.</span></h2>
+      <p class="lede rv d1" style="margin-top:18px">Pick your asset, add your name if you like, and download a card to post. It says what you're paid in, never how much.</p>
+      <div class="cardf rv d2">
+        <div class="seg" id="cardSeg"></div>
+        <input id="cardName" placeholder="your name or @handle (optional)" maxlength="28" autocomplete="off">
+        <div class="cta"><button class="btn btn-p" id="cardDl">Download the card</button><a class="btn btn-g" id="cardX" href="#" target="_blank" rel="noopener">Post on X</a></div>
+      </div>
+    </div>
+    <div class="cardv rv d1"><canvas id="cardC" width="1200" height="675"></canvas></div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>12</b>why pay</div><h2 class="rv">Paid in things <span class="lb">that exist.</span></h2></div>
+      <p class="lede rv d1">Most reward coins pay you in more of themselves. PAY pays in metal and cash, in the one you choose.</p>
+    </div>
+    <div class="cmp rv">
+      <div class="crow h"><div></div><div>Reward coins</div><div>Stock pads</div><div>Reserve pads</div><div>PAY</div></div>
+      <div class="crow"><div>You're paid in</div><div>the coin itself</div><div>one stock token</div><div class="x">nothing</div><div>gold, USDC, silver or euros</div></div>
+      <div class="crow"><div>Who picks</div><div class="x">no one</div><div>the dev</div><div class="x">no one</div><div>you</div></div>
+      <div class="crow"><div>What backs it</div><div class="x">the chart</div><div>a share tracker</div><div>a reserve you don't own</div><div>bars in vaults, cash in banks</div></div>
+      <div class="crow"><div>Claim step</div><div>often</div><div>varies</div><div class="x">none to claim</div><div>none</div></div>
+      <div class="crow"><div>Counted in</div><div>tokens</div><div>tokens</div><div>a dollar total</div><div>ounces, dollars, euros</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contract">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>13</b>the payroll contract</div><h2 class="rv">The rules, <span class="lb">signed by the bot.</span></h2></div>
+      <p class="lede rv d1">The same terms for every holder. The docs say exactly how each one is checked.</p>
+    </div>
+    <div class="doc2 rv">
+      <div class="dh"><span>PAYROLL AGREEMENT</span><span>PAY × every holder</span></div>
+      <ol>
+        <li><b>Schedule.</b> The payroll runs every hour, on the hour. If nothing is worth paying, the fees wait for the next hour.</li>
+        <li><b>Shares.</b> Each eligible wallet's share is its PAY divided by all eligible PAY, read from the chain at payout time.</li>
+        <li><b>Eligibility.</b> A wallet needs at least 100,000 PAY. Pools, the bonding curve and the vault are never paid.</li>
+        <li><b>The pick.</b> Each holder chooses gold, USDC, silver or euros with one signed message, and may change it any time. No pick means USDC.</li>
+        <li><b>Small shares.</b> A share too small to send is owed, and added to the next hour's share.</li>
+        <li><b>Costs.</b> Swap and network fees come out of the round. A new token account's rent comes out of that holder's first payout in the asset.</li>
+        <li><b>Records.</b> Every round and every payout is public, with its transactions.</li>
+      </ol>
+      <div class="sig"><div><i></i><span>the payroll bot</span></div><div><i class="me"></i><span>you, by holding PAY</span></div></div>
+      <div class="stamp2">IN FORCE</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="risks">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>14</b>the fine print</div><h2 class="rv">What can go wrong, <span class="lb">said plainly.</span></h2></div>
+    </div>
+    <div class="risks rv">
+      <div class="risk"><span data-icon="alert"></span><div><b>No trades, no pay</b><p>Pay comes from trading fees. A quiet hour pays little or nothing.</p></div></div>
+      <div class="risk"><span data-icon="lock"></span><div><b>Issuers can freeze tokens</b><p>Tether, Circle and Ondo can pause or freeze their tokens. That's how real-asset tokens work.</p></div></div>
+      <div class="risk"><span data-icon="pin"></span><div><b>Not every asset, everywhere</b><p>Tokenized silver (SLVon) isn't offered to US persons. Check what you may hold where you live.</p></div></div>
+      <div class="risk"><span data-icon="trade"></span><div><b>Prices move</b><p>Gold and silver go up and down. USDC and EURC track their currency but carry issuer risk.</p></div></div>
+      <div class="risk"><span data-icon="clock"></span><div><b>The bot has to run</b><p>If the payroll bot stops, payouts stop too, and the fees wait in the vault until it's back.</p></div></div>
+      <div class="risk"><span data-icon="shield"></span><div><b>A memecoin, not a fund</b><p>PAY promises no return and isn't a claim on any gold or cash. You only own what lands in your wallet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>15</b>what's live</div><h2 class="rv">Built today. <span class="lb">Next when it's real.</span></h2></div>
+    </div>
+    <div class="road">
+      <div class="rc now rv"><span class="tg ok">live</span><h3>The picker</h3><p>Save your pick with a signature, change it any time.</p></div>
+      <div class="rc now rv d1"><span class="tg ok">live</span><h3>Paystubs</h3><p>Any wallet's pick, bag and payouts, in real units.</p></div>
+      <div class="rc now rv d2"><span class="tg ok">live</span><h3>Live prices</h3><p>The menu, the payslip and the calculator, priced by Jupiter.</p></div>
+      <div class="rc now rv d3"><span class="tg ok">built</span><h3>The payroll bot</h3><p>Collect, snapshot, split, swap, send, record. Runs from launch.</p></div>
+      <div class="rc rv"><span class="tg">next</span><h3>The first payday</h3><p>Posted with every transaction, the hour after launch.</p></div>
+      <div class="rc rv d1"><span class="tg">next</span><h3>More metals</h3><p>Platinum and others, when a real token for them exists on Solana.</p></div>
+      <div class="rc rv d2"><span class="tg">next</span><h3>Monthly statements</h3><p>A downloadable statement of every payout to your wallet.</p></div>
+      <div class="rc rv d3"><span class="tg">next</span><h3>Payday alerts</h3><p>A message when your pay lands, if you want one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="glossary">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eb"><b>16</b>glossary</div><h2 class="rv">Every word <span class="lb">on this page.</span></h2></div>
+    </div>
+    <div class="terms rv">
+      <div><b>payday</b><p>One run of the payroll. There's one every hour.</p></div>
+      <div><b>the vault</b><p>The payroll bot's wallet. The coin's creator fees land there.</p></div>
+      <div><b>creator fee</b><p>A small cut of every PAY trade, paid by pump.fun to the coin's creator wallet.</p></div>
+      <div><b>bag</b><p>How much PAY a wallet holds.</p></div>
+      <div><b>eligible</b><p>A normal wallet holding at least 100,000 PAY.</p></div>
+      <div><b>share</b><p>Your bag ÷ all eligible bags × the hour's fees.</p></div>
+      <div><b>pick</b><p>The asset you're paid in. Saved with a signed message.</p></div>
+      <div><b>owed</b><p>A share too small to send, waiting for the next hour.</p></div>
+      <div><b>payslip</b><p>The record of one payout: when, what, how much, the transaction.</p></div>
+      <div><b>issuer</b><p>The company behind a token: Tether, Circle or Ondo.</p></div>
+      <div><b>troy ounce</b><p>31.1 grams, the unit gold is weighed in. One XAUt0 is one.</p></div>
+      <div><b>mint</b><p>A token's address on Solana. The docs list all four.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div><div class="eb"><b>17</b>questions</div><h2 class="rv">The short <span class="lb">answers.</span></h2><p class="lede rv d1" style="margin-top:18px">The <a href="/docs" class="lb">docs</a> have the long ones.</p></div>
+    <div class="rv d1">
+      <details><summary>What is PAY?</summary><div class="a">A coin whose trading fees are paid to its holders every hour, in the physical asset each holder picks: gold, USDC, silver or euros.</div></details>
+      <details><summary>Do I have to claim anything?</summary><div class="a">No. The payroll bot sends your pay to the wallet that holds your PAY. There's no claim button and no connection needed to get paid.</div></details>
+      <details><summary>How is my share worked out?</summary><div class="a">Your PAY divided by the PAY in every eligible wallet, read from the chain when the hour's payroll runs, times the hour's new fees.</div></details>
+      <details><summary>How much PAY do I need?</summary><div class="a">At least 100,000 PAY in one wallet. Smaller bags aren't counted, which keeps dust wallets from slowing the payroll down.</div></details>
+      <details><summary>How do I pick what I'm paid in?</summary><div class="a">Open the app, connect your wallet and sign one message. It's not a transaction and costs nothing. Change it any time.</div></details>
+      <details><summary>What if I never pick?</summary><div class="a">You're paid in USDC, since anyone can hold it.</div></details>
+      <details><summary>What backs each asset?</summary><div class="a">XAUt0 is one troy ounce of gold per token, which Tether says it holds in Switzerland. USDC and EURC are backed by dollar and euro reserves (Circle). SLVon tracks a share of the iShares Silver Trust, which holds silver bars (Ondo).</div></details>
+      <details><summary>Why did I get nothing this hour?</summary><div class="a">Either the hour had no fees worth paying, or your share was too small to send. Small shares roll over and are paid with a later hour.</div></details>
+      <details><summary>Does buying right before the hour count?</summary><div class="a">Yes. Bags are read when the payroll runs. Holding at that moment is what counts; selling before it means no share for that hour.</div></details>
+      <details><summary>Why did my first gold payout look smaller?</summary><div class="a">A new token account had to be created in your wallet for it. Its rent, about 0.002 SOL, came out of that first payout. It's yours: closing the account returns it.</div></details>
+      <details><summary>Who runs the payroll?</summary><div class="a">A bot with the coin's fee wallet, triggered every hour. Its wallet, swaps and payments are all public on Solscan.</div></details>
+      <details><summary>Can I redeem the gold for a bar?</summary><div class="a">That's between you and the issuer. Tether has its own terms for redeeming XAUt for physical gold, with minimums. PAY just pays you the token.</div></details>
+      <details><summary>Is there a coin address yet?</summary><div class="a">The address appears on this site and in the pinned post at the same moment. Anyone posting one before that isn't us.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <div class="wrap">
+    <svg class="env rv" id="endEnv" viewBox="0 0 160 160" aria-hidden="true"></svg>
+    <h2 class="rv d1">Get paid in<br><span class="lb">real things.</span></h2>
+    <div class="cta rv d2"><a class="btn btn-p" href="/app">Pick your pay</a><a class="btn btn-g" href="/docs">Read the docs</a></div>
+    <div class="foot"><span>pay · every hour, on Solana</span><nav><a href="#story">How it works</a><a href="#menu">Menu</a><a href="#calc">Calculator</a><a href="#ledger">Ledger</a><a href="/app">App</a><a href="/docs">Docs</a></nav></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pay · app</title>
+<meta name="description" content="Hold PAY. Every hour the fees are split by bag size and paid in physical assets: gold, real USDC, silver or euros. You pick. Nothing to claim.">
+<meta name="theme-color" content="#0c111a">
+<meta property="og:title" content="pay: get paid in gold and real USDC">
+<meta property="og:description" content="Every hour, in the physical asset you pick. Nothing to claim.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pay.css?v=2">
+<script src="/assets/js/lenis.min.js?v=1" defer></script>
+<script type="module" src="/assets/js/app.js?v=1"></script>
+</head>
+<body>
+<div class="ground" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="/"><img src="/assets/img/mark-400.png" alt="">pay</a>
+  <nav class="nav" aria-label="sections">
+    <a href="/#how">How it works</a><a href="/#menu">The menu</a><a href="/#pick">Payslip</a><a href="/#clock">Payday</a><a href="/#ledger">Ledger</a><a href="/docs">Docs</a>
+  </nav>
+  <div class="tr">
+    <a class="btn btn-g btn-s hide" id="xlink" href="#" target="_blank" rel="noopener">X</a>
+    <a class="btn btn-p btn-s" href="/app">Pick your pay</a>
+    <button class="menu-b" id="menuB" aria-label="menu"><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#menu">The menu</a><a href="/#pick">Payslip</a><a href="/#clock">Payday</a><a href="/#ledger">Ledger</a><a href="/docs">Docs</a><a href="/app">Pick your pay</a></div>
+
+<main class="app">
+  <div class="wrap">
+    <span class="kick off" id="status"><i></i><span>payroll starts at launch</span></span>
+    <h1>Pick your pay.</h1>
+    <p class="lede">Connect the wallet that holds PAY, choose what it's paid in and sign one message. It's not a transaction and costs nothing.</p>
+    <div class="appgrid">
+      <div>
+        <div class="panel">
+          <h3><span>1 · Connect</span><span class="mono" style="font-size:12px;color:var(--mut)" id="netTag">solana</span></h3>
+          <div class="wbox" id="wbox"><button class="btn btn-p" id="connectB">Connect wallet</button><span class="msg" style="margin:0">Phantom, Solflare, Backpack and any Wallet Standard wallet.</span></div>
+        </div>
+        <div class="panel">
+          <h3><span>2 · Pick what you're paid in</span><span class="mono" style="font-size:12px;color:var(--mut)" id="curPick"></span></h3>
+          <div class="chooser" id="appChooser"></div>
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-p" id="saveB" disabled>Sign and save</button><span class="msg" id="saveMsg" style="margin:0">Connect a wallet first.</span></div>
+          <p class="msg" style="margin-top:16px">You'll sign: <span class="mono" id="msgPreview" style="color:var(--ink2)">pay · pay me in … · wallet … · time</span></p>
+        </div>
+      </div>
+      <div>
+        <div class="panel" id="stubPanel">
+          <h3><span>Your paystub</span><span class="mono" style="font-size:12px;color:var(--mut)" id="stubWho">not connected</span></h3>
+          <div class="kv"><div><span>PAY held</span><b id="sHeld">—</b></div><div><span>paid in</span><b id="sPick">—</b></div><div><span>waiting</span><b id="sOwed">—</b></div><div><span>last payday</span><b id="sLast">—</b></div></div>
+          <div class="hist" id="sHist"></div>
+        </div>
+        <div class="panel">
+          <h3>Look up any wallet</h3>
+          <div class="look"><input id="lookIn" placeholder="a Solana wallet address" autocomplete="off" spellcheck="false"><button class="btn btn-g" id="lookB">Look up</button></div>
+          <div id="lookOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="wl" id="wl"><div class="box"><h3><span>Connect a wallet</span><button class="btn btn-g btn-s" id="wlX">Close</button></h3><div id="wlList"></div></div></div>
+</body>
+</html>

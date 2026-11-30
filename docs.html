@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pay · docs</title>
+<meta name="description" content="Hold PAY. Every hour the fees are split by bag size and paid in physical assets: gold, real USDC, silver or euros. You pick. Nothing to claim.">
+<meta name="theme-color" content="#0c111a">
+<meta property="og:title" content="pay: get paid in gold and real USDC">
+<meta property="og:description" content="Every hour, in the physical asset you pick. Nothing to claim.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pay.css?v=2">
+<script src="/assets/js/lenis.min.js?v=1" defer></script>
+<script type="module" src="/assets/js/docs.js?v=1"></script>
+</head>
+<body>
+<div class="ground" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="/"><img src="/assets/img/mark-400.png" alt="">pay</a>
+  <nav class="nav" aria-label="sections">
+    <a href="/#how">How it works</a><a href="/#menu">The menu</a><a href="/#pick">Payslip</a><a href="/#clock">Payday</a><a href="/#ledger">Ledger</a><a href="/docs">Docs</a>
+  </nav>
+  <div class="tr">
+    <a class="btn btn-g btn-s hide" id="xlink" href="#" target="_blank" rel="noopener">X</a>
+    <a class="btn btn-p btn-s" href="/app">Pick your pay</a>
+    <button class="menu-b" id="menuB" aria-label="menu"><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#menu">The menu</a><a href="/#pick">Payslip</a><a href="/#clock">Payday</a><a href="/#ledger">Ledger</a><a href="/docs">Docs</a><a href="/app">Pick your pay</a></div>
+
+<main class="wrap docs"><nav class="toc" id="toc"><a href="#overview">Overview</a><a href="#hour">What happens each hour</a><a href="#split">The split</a><a href="#menu">The menu</a><a href="#picking">Picking</a><a href="#small">Small shares</a><a href="#money">Where the money comes from</a><a href="#verify">Check it yourself</a><a href="#run">Running the payroll</a><a href="#api">API</a><a href="#risks">Risks</a><a href="#proven">Not proven yet</a></nav>
+<article class="doc">
+<span class="kick off"><i></i><span>docs</span></span>
+<h1>How PAY pays.</h1>
+<p class="lede">Everything the payroll does, in the order it does it, with the numbers it uses. If something here and the code disagree, the code is in the repo.</p>
+
+<h2 id="overview">Overview</h2>
+<p>PAY is a coin whose trading fees are its holders' pay. Every hour a payroll bot collects the fees, splits them by bag size, buys each holder's share in the physical asset they picked, and sends it to their wallet. There's nothing to claim.</p>
+<p>The menu is physical assets only: gold, US dollars, silver and euros, each as a real token on Solana from its issuer. Holders pick once with a signed message. Anyone who never picks is paid in USDC.</p>
+
+<h2 id="hour">What happens each hour</h2>
+<ol>
+<li><b>Collect.</b> The bot claims the coin's creator fees into its wallet, the vault.</li>
+<li><b>Count the money.</b> New money is the vault's SOL, minus a 0.05 SOL reserve for network fees, minus what's still owed from earlier hours.</li>
+<li><b>Read the bags.</b> Every PAY token account is read from the chain. Accounts owned by programs (the bonding curve, pools) are left out, and so is the vault.</li>
+<li><b>Split.</b> Each eligible wallet's share is its bag divided by all eligible bags, times the new money, plus anything owed to it from earlier hours.</li>
+<li><b>Group by pick.</b> Shares are grouped by the asset each wallet picked.</li>
+<li><b>Buy.</b> Each group's total is swapped from SOL into its asset with one Jupiter swap.</li>
+<li><b>Send.</b> What the swap returned is divided between the group's wallets by their share and sent, creating token accounts where needed.</li>
+<li><b>Record.</b> The round goes into the public ledger with every transaction, and each wallet's payout goes onto its paystub.</li>
+</ol>
+<p>If the hour has nothing worth paying, the bot records that and waits for the next hour. Two payrolls can't run at once: each round takes a lock.</p>
+
+<h2 id="split">The split</h2>
+<pre>share(wallet) = owed(wallet) + new_money × bag(wallet) / sum of eligible bags</pre>
+<ul>
+<li><b>Eligible</b> means holding at least 100,000 PAY (0.01% of a 1B supply), in a normal wallet, not on the exclusion list.</li>
+<li>Bags are read at payout time. Buying a minute before the hour counts the same as holding all hour; selling before it means no share for that hour.</li>
+<li>The biggest shares are paid first, up to 120 wallets per hour. The rest roll into the next hour, so nothing is lost.</li>
+</ul>
+
+<h2 id="menu">The menu</h2>
+<div class="tbl"><div><span>asset</span><span>token</span><span>mint</span><span>issuer · backed by</span></div>
+<div><span>Gold</span><span>XAUt0</span><code>AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P</code><span>Tether · one troy ounce of gold per token, in a Swiss vault</span></div>
+<div><span>US dollars</span><span>USDC</span><code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code><span>Circle · cash and short-term US Treasuries</span></div>
+<div><span>Silver</span><span>SLVon</span><code>iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo</code><span>Ondo · tracks one share of the iShares Silver Trust, which holds silver bars. Not offered to US persons.</span></div>
+<div><span>Euros</span><span>EURC</span><code>HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr</code><span>Circle · euro reserves at banks</span></div></div>
+<p>Before every payroll the server checks each mint against Jupiter's token list. An asset whose symbol doesn't match, or that has no route, is skipped for that hour and its holders are paid in USDC instead.</p>
+
+<h2 id="picking">Picking</h2>
+<p>On the <a class="lb" href="/app">app</a>, connect the wallet that holds PAY, choose an asset and sign this message. It's a signature, not a transaction, and costs nothing:</p>
+<pre>pay
+pay me in GOLD
+wallet &lt;your address&gt;
+&lt;time in milliseconds&gt;</pre>
+<p>The server checks the signature against the wallet, refuses anything older than ten minutes or older than your last pick, and stores the pick. Change it as often as you like; the next payroll uses the newest one.</p>
+
+<h2 id="small">Small shares</h2>
+<ul>
+<li>A share under 0.003 SOL isn't sent. It's owed, and added to that wallet's share next hour.</li>
+<li>The first time you're paid in an asset, a token account has to be created for it in your wallet. Its rent (about 0.002 SOL) comes out of that first payout. It's yours: close the account later and the rent comes back.</li>
+<li>Swaps can return slightly more or less than the quote. What you get is your share of what the swap actually returned.</li>
+</ul>
+
+<h2 id="money">Where the money comes from</h2>
+<p>Only PAY's creator fees: every trade on pump.fun pays the coin's creator a small fee, and the creator wallet is the payroll's vault. Nothing is minted, and there's no other source. A quiet hour pays little; an hour with no trades pays nothing.</p>
+<p>The bot keeps 0.05 SOL in the vault for network fees. Swap and network fees for each round come out of the round.</p>
+
+<h2 id="verify">Check it yourself</h2>
+<ol><li>Open the vault wallet on Solscan and watch the fees arrive.</li><li>Open a round in the <a class="lb" href="/#ledger">ledger</a>: each one lists the swap and the transfer transactions.</li><li>Look up any wallet on the <a class="lb" href="/app">app</a> to see its paystub, then open its payouts on Solscan.</li></ol>
+
+<h2 id="run">Running the payroll</h2>
+<p>The payroll runs on Vercel. A GitHub Action calls it every hour (the workflow is in the repo). These settings live in the Vercel project, never in the code:</p>
+<div class="tbl"><div><span>setting</span><span></span><span>what it does</span><span></span></div>
+<div><code>PAY_CA</code><span></span><span>The coin's mint. Shown on the site once set.</span><span></span></div>
+<div><code>PAY_KEEPER_KEY</code><span></span><span>The vault's key: the wallet that launched the coin and receives its creator fees.</span><span></span></div>
+<div><code>PAY_KEEPER_SECRET</code><span></span><span>A long random string. The hourly trigger must send it.</span><span></span></div>
+<div><code>KV_REST_API_URL</code>, <code>KV_REST_API_TOKEN</code><span></span><span>The Upstash Redis store for picks, paystubs and the ledger.</span><span></span></div>
+<div><code>HELIUS_API_KEY</code> or <code>RPC_URL</code><span></span><span>A Solana RPC that allows reading every holder of a token.</span><span></span></div>
+<div><code>PAY_X</code><span></span><span>The X link in the top bar.</span><span></span></div></div>
+<p>Optional: <code>PAY_MIN_HOLD</code> (100000), <code>PAY_MIN_PAY_SOL</code> (0.003), <code>PAY_RESERVE_SOL</code> (0.05), <code>PAY_MAX_RECIPIENTS</code> (120), <code>PAY_MAX_ROUND_SOL</code>, <code>PAY_SLIPPAGE_BPS</code> (100), <code>PAY_EXCLUDE</code> (wallets to leave out), <code>JUP_API_KEY</code>.</p>
+<p>A dry run plans the round and sends nothing: <code>/api/keeper?dry=1</code> with the secret.</p>
+
+<h2 id="api">API</h2>
+<ul>
+<li><code>GET /api/config</code>: the coin, whether the payroll is on.</li>
+<li><code>GET /api/menu</code>: the menu with live prices from Jupiter.</li>
+<li><code>GET /api/ledger</code>: the last 100 rounds.</li>
+<li><code>GET /api/status</code>: whether the payroll is on, the vault's SOL, how many picks are saved and the last payday.</li>
+<li><code>GET /api/stub?wallet=</code>: a wallet's bag, pick, payouts and what's owed.</li>
+<li><code>GET /api/pick?wallet=</code> and <code>POST /api/pick</code>: read or save a pick.</li>
+<li><code>POST /api/keeper</code>: the payroll itself; needs the secret.</li>
+</ul>
+
+<h2 id="risks">Risks</h2>
+<ul>
+<li>Pay depends on trading fees. No trades, no pay.</li>
+<li>Tether, Circle and Ondo can pause or freeze their tokens.</li>
+<li>Tokenized silver isn't offered to US persons. Check what you may hold where you live.</li>
+<li>Gold and silver prices move. USDC and EURC carry their issuer's risk.</li>
+<li>The payroll bot holds the vault's key. If it stops, payouts stop and fees wait in the vault.</li>
+<li>PAY is a memecoin. It promises no return and isn't a claim on any gold or cash.</li>
+</ul>
+
+<h2 id="proven">Not proven yet</h2>
+<p>The site, the picker and the paystubs are built and tested. The payroll hasn't run on mainnet yet. The first rounds should be dry runs, then real rounds with small amounts, and the first real round will be posted with its transactions.</p>
+</article></main>
+</body></html>
