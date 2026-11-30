@@ -1,0 +1,35 @@
+# runs the payroll every hour, on the hour (GitHub may start it a few minutes late)
+# it does nothing until the repo secrets PAY_SITE and PAY_KEEPER_SECRET are set,
+# and it waits quietly while the coin isn't launched yet (PAY_CA not set in Vercel)
+name: payday
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch: {}
+jobs:
+  payroll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: run the payroll
+        env:
+          SITE: ${{ secrets.PAY_SITE }}
+          SECRET: ${{ secrets.PAY_KEEPER_SECRET }}
+        run: |
+          if [ -z "$SITE" ] || [ -z "$SECRET" ]; then
+            echo "::notice::PAY_SITE or PAY_KEEPER_SECRET is not set yet, so there is nothing to run."
+            exit 0
+          fi
+          code=$(curl -sS -m 90 -o out.json -w '%{http_code}' -X POST "${SITE%/}/api/keeper" -H "authorization: Bearer $SECRET") || code=000
+          if [ -f out.json ]; then head -c 2000 out.json; echo; fi
+          case "$code" in
+            200) ;;
+            409) echo "::notice::the last payroll is still running." ;;
+            400)
+              if grep -q 'PAY_CA is not set' out.json; then
+                echo "::notice::no coin yet. Set PAY_CA in Vercel after launch."
+              else
+                echo "::error::the payroll answered 400"; exit 1
+              fi ;;
+            *) echo "::error::the payroll answered $code"; exit 1 ;;
+          esac
