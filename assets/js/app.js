@@ -1,4 +1,4 @@
-import { $, $$, ASSETS, byKey, amount, num, api, config, boot, findWallets, connect, signText, b58, isAddr, short, ago } from './core.js';
+import { $, $$, ASSETS, byKey, amount, num, api, config, boot, findWallets, connect, signText, b58, isAddr, short, ago } from './core.js?v=3';
 import { icon } from './icons.js';
 boot();
 const MSG = (asset, wallet, ts) => `pay\npay me in ${asset}\nwallet ${wallet}\n${ts}`;

@@ -1,4 +1,4 @@
-import { $, $$, RM, clamp, ASSETS, byKey, amount, num, usd, api, menu, config, boot, ago, short } from './core.js';
+import { $, $$, RM, clamp, ASSETS, byKey, amount, num, usd, api, menu, config, boot, ago, short } from './core.js?v=3';
 import { icon, ICONS } from './icons.js';
 boot();
 
@@ -173,8 +173,9 @@ const status = api('status').catch(() => ({}));
   const tick = () => { const d = new Date(), left = 3600 - (d.getMinutes() * 60 + d.getSeconds()); const e = $('#lvNext'); if (e) e.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; };
   tick(); setInterval(tick, 1000);
   status.then(s => {
-    if (s.keeper) { $('#lvState').textContent = 'live'; $('#lvStateS').textContent = 'paying every hour'; }
-    else if (s.ca) { $('#lvState').textContent = 'starting'; $('#lvStateS').textContent = 'the coin is live, the bot is warming up'; }
+    if (!s.ca) return;   // before launch the strip stays hidden: no countdown to a payday that isn't running yet
+    $('#live').classList.remove('hide');
+    if (!s.keeper) { $('#lvState').textContent = 'starting'; $('#lvStateS').textContent = 'the coin is live, the bot is warming up'; }
     if (s.vault && s.vault.sol != null) { $('#lvVault').textContent = num(s.vault.sol, 3) + ' SOL'; $('#lvVaultS').innerHTML = `<a class="lb" href="https://solscan.io/account/${s.vault.address}" target="_blank" rel="noopener">${short(s.vault.address)} ↗</a>`; }
     if (s.picked != null) $('#lvPicks').textContent = num(s.picked, 0);
   });

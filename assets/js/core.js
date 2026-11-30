@@ -68,9 +68,10 @@ function chrome() {
 async function status() {
   const c = await config(), s = $('#status');
   if (c.x) { const x = $('#xlink'); if (x) { x.href = c.x; x.classList.remove('hide'); } }
-  if (!s) return;
-  if (c.ca && c.keeper) { s.classList.remove('off'); s.lastElementChild.textContent = 'payroll is live · every hour'; }
-  else if (c.ca) s.lastElementChild.textContent = 'coin live · payroll starting';
+  if (!s || !c.ca) return;   // before launch there's no chip at all
+  s.lastElementChild.textContent = c.keeper ? 'payroll is live · every hour' : 'coin live · payroll starting';
+  if (c.keeper) s.classList.remove('off');
+  s.classList.remove('hide');
 }
 export function boot() { paint(); smooth(); chrome(); status(); }
 
